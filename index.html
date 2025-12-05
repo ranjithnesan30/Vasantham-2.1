@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>VASANTHAM - Document Writer & Billing</title>
+    <meta name="description" content="Professional Document Writer Billing & Database Management System">
+    <meta name="keywords" content="billing, document writer, form-g, vasantham, database">
+    <meta name="author" content="Vasantham">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#4f46e5">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo" id="app-logo">VASANTHAM</div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-target="home">Home</button>
+                <button class="nav-btn" data-target="form-g">Form-G</button>
+                <button class="nav-btn" data-target="payment">Payment</button>
+                <button class="nav-btn" data-target="calculator">Deed Calculator</button>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Home Section -->
+            <section id="home" class="active-section">
+                <!-- Clock Widget (Now at the top) -->
+                <div class="dashboard-widget glass-panel">
+                    <div class="widget-content">
+                        <div class="greeting" id="greeting">Welcome</div>
+                        <div class="clock-container">
+                            <div class="time" id="current-time">00:00:00</div>
+                            <div class="date" id="current-date">Monday, January 1, 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Cards -->
+                <div class="features-grid">
+                    <div class="feature-card" data-navigate="form-g">
+                        <div class="feature-icon">📋</div>
+                        <h3>Form-G</h3>
+                        <p>Billing & Database</p>
+                        <div class="feature-actions">
+                            <span class="feature-badge">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" data-navigate="payment">
+                        <div class="feature-icon">💳</div>
+                        <h3>Payment</h3>
+                        <p>Transaction Manager</p>
+                        <div class="feature-actions">
+                            <span class="feature-badge badge-coming">Coming Soon</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" data-navigate="calculator">
+                        <div class="feature-icon">🧮</div>
+                        <h3>Deed Calculator</h3>
+                        <p>Value Estimator</p>
+                        <div class="feature-actions">
+                            <span class="feature-badge badge-coming">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form-G Section -->
+            <section id="form-g" class="hidden-section">
+                <div class="section-header">
+                    <h1>Form-G: Document Billing</h1>
+
+                </div>
+
+                <div class="form-container glass-panel">
+                    <h2>New Entry</h2>
+                    <form id="billing-form">
+                        <input type="hidden" id="entry-id">
+                        <div class="form-grid">
+                            <div class="split-group">
+                                <div class="form-group">
+                                    <label for="customer-name">Customer Name</label>
+                                    <input type="text" id="customer-name" required placeholder="Enter name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-address">Customer Address</label>
+                                    <textarea id="customer-address" required placeholder="Enter address"
+                                        rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="second-party">Second Party</label>
+                                <input type="text" id="second-party" placeholder="Enter second party name">
+                            </div>
+                            <div class="form-group">
+                                <label for="property-location">Property Location</label>
+                                <select id="property-location" required>
+                                    <option value="">Select Property Location</option>
+                                    <!-- Joint 1 SRO Locations -->
+                                    <option value="Mappadukai">Mappadukai</option>
+                                    <option value="Mayiladuthurai">Mayiladuthurai</option>
+                                    <option value="Moovalur">Moovalur</option>
+                                    <option value="Needoor">Needoor</option>
+                                    <option value="Pattamangalam">Pattamangalam</option>
+                                    <option value="Sitharkadu">Sitharkadu</option>
+                                    <option value="Thiruindalur">Thiruindalur</option>
+                                    <option value="Vellalakaram">Vellalakaram</option>
+                                    <option value="Ward 1">Ward 1</option>
+                                    <option value="Ward 2">Ward 2</option>
+                                    <option value="Ward 3">Ward 3</option>
+                                    <option value="Ward 4">Ward 4</option>
+                                    <option value="Ward 5">Ward 5</option>
+                                    <option value="Ward 6">Ward 6</option>
+                                    <option value="Ward 7">Ward 7</option>
+                                    <option value="Ward 8">Ward 8</option>
+                                    <option value="Ward 9">Ward 9</option>
+
+                                    <!-- Joint 2 SRO Locations -->
+                                    <option value="Agarathanoor">Agarathanoor</option>
+                                    <option value="Agaravallam">Agaravallam</option>
+                                    <option value="Aiwanallur">Aiwanallur</option>
+                                    <option value="Akarakeerangudi">Akarakeerangudi</option>
+                                    <option value="Anantha Thandavapuram">Anantha Thandavapuram</option>
+                                    <option value="Arivaloor">Arivaloor</option>
+                                    <option value="Arumozhi Devan">Arumozhi Devan</option>
+                                    <option value="Aruvapadi">Aruvapadi</option>
+                                    <option value="Asikadu">Asikadu</option>
+                                    <option value="Atthur (18)">Atthur (18)</option>
+                                    <option value="Budangudi">Budangudi</option>
+                                    <option value="Chitamali">Chitamali</option>
+                                    <option value="Chozham Pettai">Chozham Pettai</option>
+                                    <option value="Edakudi">Edakudi</option>
+                                    <option value="Elanthopu">Elanthopu</option>
+                                    <option value="Kadakkam">Kadakkam</option>
+                                    <option value="Kadakkam (5) (M)">Kadakkam (5) (M)</option>
+                                    <option value="Kadalangudi">Kadalangudi</option>
+                                    <option value="KADUVAIKUDI">KADUVAIKUDI</option>
+                                    <option value="Kali-1">Kali-1</option>
+                                    <option value="Kanganam Puthur">Kanganam Puthur</option>
+                                    <option value="Kappoor">Kappoor</option>
+                                    <option value="Kazhanivasal">Kazhanivasal</option>
+                                    <option value="Keelamaruthanatha Nallur">Keelamaruthanatha Nallur</option>
+                                    <option value="Kesingan">Kesingan</option>
+                                    <option value="Kiliyanoor">Kiliyanoor</option>
+                                    <option value="Kiloy">Kiloy</option>
+                                    <option value="Kodangudi">Kodangudi</option>
+                                    <option value="Kondathur">Kondathur</option>
+                                    <option value="Korkkai">Korkkai</option>
+                                    <option value="Kovangudi">Kovangudi</option>
+                                    <option value="Kozhaiyur">Kozhaiyur</option>
+                                    <option value="Kurichy">Kurichy</option>
+                                    <option value="Maharajapuram">Maharajapuram</option>
+                                    <option value="Managudi">Managudi</option>
+                                    <option value="Manalmedu">Manalmedu</option>
+                                    <option value="Manganallur">Manganallur</option>
+                                    <option value="Mannampanthal">Mannampanthal</option>
+                                    <option value="Maraiyur">Maraiyur</option>
+                                    <option value="Melanallur">Melanallur</option>
+                                    <option value="Mozhaiyur">Mozhaiyur</option>
+                                    <option value="Mudikandanallur">Mudikandanallur</option>
+                                    <option value="Naivasal">Naivasal</option>
+                                    <option value="Nallathukudi">Nallathukudi</option>
+                                    <option value="Namachchivayapuram">Namachchivayapuram</option>
+                                    <option value="Natham">Natham</option>
+                                    <option value="Pagasalai">Pagasalai</option>
+                                    <option value="Pandaravadai">Pandaravadai</option>
+                                    <option value="Pandur">Pandur</option>
+                                    <option value="Pattavarithi">Pattavarithi</option>
+                                    <option value="Perampur">Perampur</option>
+                                    <option value="Peruncherry">Peruncherry</option>
+                                    <option value="Ponmasanallur">Ponmasanallur</option>
+                                    <option value="Ponnur">Ponnur</option>
+                                    <option value="Porumpur">Porumpur</option>
+                                    <option value="Rajasuriyan Pettai">Rajasuriyan Pettai</option>
+                                    <option value="Sarbogi rajapuram">Sarbogi rajapuram</option>
+                                    <option value="Sengudi">Sengudi</option>
+                                    <option value="Seruthiyur">Seruthiyur</option>
+                                    <option value="Sethur">Sethur</option>
+                                    <option value="Thalinairu">Thalinairu</option>
+                                    <option value="Tharumathanapuram">Tharumathanapuram</option>
+                                    <option value="Thathangudi">Thathangudi</option>
+                                    <option value="Thazhancheri">Thazhancheri</option>
+                                    <option value="Thiruchchitrambalam">Thiruchchitrambalam</option>
+                                    <option value="Thirumangaichery">Thirumangaichery</option>
+                                    <option value="Thirunal Kondacherry">Thirunal Kondacherry</option>
+                                    <option value="Thiruvalaputhur">Thiruvalaputhur</option>
+                                    <option value="Uluthukkuppai">Uluthukkuppai</option>
+                                    <option value="Vanathi Rajapuram">Vanathi Rajapuram</option>
+                                    <option value="Vannikodi">Vannikodi</option>
+                                    <option value="Varadhampattu">Varadhampattu</option>
+                                    <option value="Vazhuvur">Vazhuvur</option>
+                                    <option value="Villiyanallur">Villiyanallur</option>
+                                    <option value="others">Others</option>
+                                </select>
+                                <input type="text" id="other-property-location" placeholder="Enter Property Location"
+                                    style="display: none; margin-top: 10px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="deed-type">Deed Type</label>
+                                <select id="deed-type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Sale Deed">Sale Deed</option>
+                                    <option value="Settlement Deed">Settlement Deed</option>
+                                    <option value="Deposit Deed">Deposit Deed</option>
+                                    <option value="Receipt">Receipt</option>
+                                    <option value="Power Deed">Power Deed</option>
+                                    <option value="Release Deed">Release Deed</option>
+                                    <option value="Will">Will</option>
+                                    <option value="Cancellation Deed">Cancellation Deed</option>
+                                    <option value="others">others (Type Manually)</option>
+                                </select>
+                                <input type="text" id="other-deed-type" placeholder="Enter Deed Type"
+                                    style="display: none; margin-top: 10px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="doc-value">Document Value (₹)</label>
+                                <input type="text" id="doc-value" required placeholder="Enter value">
+                            </div>
+                            <div class="form-group">
+                                <label for="writer-fees">Writer Fees (₹)</label>
+                                <input type="number" id="writer-fees" readonly placeholder="Auto-calculated">
+                            </div>
+                            <div class="form-group">
+                                <label for="sro-office">Sub-Registrar Office</label>
+                                <select id="sro-office">
+                                    <option value="Mayiladuthurai Joint - 1 SRO">Mayiladuthurai Joint - 1 SRO
+                                    </option>
+                                    <option value="Mayiladuthurai Joint - 2 SRO">Mayiladuthurai Joint - 2 SRO
+                                    </option>
+                                    <option value="Kuthalam SRO">Kuthalam SRO</option>
+                                    <option value="Sembanarkovil SRO">Sembanarkovil SRO</option>
+                                    <option value="Tharangambadi SRO">Tharangambadi SRO</option>
+                                    <option value="Sirkali SRO">Sirkali SRO</option>
+                                    <option value="others">Others</option>
+                                </select>
+                                <input type="text" id="other-sro-office" placeholder="Enter Sub-Registrar Office"
+                                    style="display: none; margin-top: 10px;">
+                            </div>
+                        </div>
+                        <div class="actions-row">
+                            <div class="form-group" style="flex-grow: 1; margin-bottom: 0;">
+                                <label>Fees in Words</label>
+                                <p id="fees-words" class="fees-text"
+                                    style="font-style: italic; color: var(--secondary-color); min-height: 1.5rem; margin: 0;">
+                                </p>
+                            </div>
+                            <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+                            <button type="submit" id="save-btn" class="btn btn-primary">Save Entry</button>
+                            <button type="button" id="save-print-btn" class="btn btn-primary">Save & Print</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="data-container glass-panel">
+                    <div class="data-header" style="flex-direction: column; align-items: stretch; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h2>Database Records</h2>
+                            <div class="export-actions">
+                                <button type="button" id="clear-filters-btn" class="btn btn-secondary">Clear
+                                    Filters</button>
+                                <button type="button" id="download-records-btn" class="btn btn-primary">Download as
+                                    PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="search-box" style="margin: 0;">
+                                <input type="text" id="search-name" placeholder="Search by Name...">
+                            </div>
+                            <div class="search-box" style="margin: 0;">
+                                <input type="text" id="search-serial" placeholder="Search by Serial No...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="records-table">
+                            <thead>
+                                <tr>
+                                    <th>Serial No.</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Second Party</th>
+                                    <th>Location</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="payment" class="hidden-section">
+                <div class="placeholder-content">
+                    <h2>Payment Module</h2>
+                    <p>Coming Soon...</p>
+                </div>
+            </section>
+
+            <section id="calculator" class="hidden-section">
+                <div class="placeholder-content">
+                    <h2>Deed Calculator</h2>
+                    <p>Coming Soon...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="modal-overlay hidden-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this record? This action cannot be undone.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scheduled Workflow Alert Modal -->
+    <div id="workflow-alert-modal" class="modal-overlay hidden-modal">
+        <div class="modal-content glass-panel" style="border-top: 4px solid #FFC107;">
+            <div class="workflow-alert-header">
+                <h3>⚠️ Urgent: 3 PM Cutoff Approaching</h3>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-color); font-size: 1.1rem; font-weight: 500;">
+                    Attention, It's going to be 3 o'clock. Please check if you have tokenized all the documents that are
+                    pending registration today, and if you haven't, please tokenize them now.
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button id="workflow-alert-btn" class="workflow-alert-btn">I have checked</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Template Area (Hidden from screen, visible in print) -->
+    <div id="print-area">
+        <!-- Content injected by JS -->
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
